@@ -1,3 +1,9 @@
+saunafs (5.14.0~rc1-1) stable; urgency=medium
+
+  * Update LeilFS version
+
+ -- LeilFS Team <support@leil.io>  Tue, 22 Dec 2026 10:44:28 +0100
+
 saunafs (5.13.0-1) stable; urgency=medium
 
   * Update LeilFS version
