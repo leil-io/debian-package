@@ -1,0 +1,23 @@
+#!/bin/sh
+SUDO_URAFT_FILE=/etc/sudoers.d/saunafs-uraft
+
+set -e
+
+case "${1}" in
+	remove|purge)
+		# Written by the postinst, so no package owns it
+		rm -f $SUDO_URAFT_FILE
+		;;
+
+	upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+
+		;;
+
+	*)
+		echo "postrm called with unknown argument \`${1}'" >&2
+		exit 1
+esac
+
+#DEBHELPER#
+
+exit 0
