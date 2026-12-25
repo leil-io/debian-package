@@ -12,7 +12,12 @@ check_dirs() {
 		mkdir -p "$LEIL_DATA_PATH"
 	fi
 	chmod 0755 "$LEIL_DATA_PATH"
-	chown -R $SAUNAFS_USER:$SAUNAFS_GROUP "$LEIL_DATA_PATH"
+	# Only the directory itself, and only while root owns it, as when dpkg
+	# has just created it. A directory of another owner and what lies below
+	# it may belong to services that run in containers under another uid.
+	if [ "$(stat -c %u "$LEIL_DATA_PATH")" = "0" ]; then
+		chown $SAUNAFS_USER:$SAUNAFS_GROUP "$LEIL_DATA_PATH"
+	fi
 }
 
 check_dirs
