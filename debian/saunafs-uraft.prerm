@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+# With dh_installsystemd --no-start (debian/rules), the debhelper of Ubuntu
+# 22.04 and 24.04 stops the service on an upgrade, but not on removal: a
+# removed package leaves its service running.
+if [ -z "${DPKG_ROOT:-}" ] && [ "${1}" = "remove" ] && [ -d /run/systemd/system ]; then
+	deb-systemd-invoke stop saunafs-uraft.service saunafs-ha-master.service >/dev/null || true
+fi
+
+#DEBHELPER#
+
+exit 0
